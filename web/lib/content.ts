@@ -152,6 +152,33 @@ export const projects: Row[] = [
     caption: "Screens from the Treato Health app as of October 2026, with sample data.",
   },
   {
+    title: "Torq",
+    desc: "Over-the-air JavaScript updates for NitroUI apps, on your own Cloudflare account.",
+    github: "https://github.com/VanitasCaesar1/torq",
+    href: "https://vanitascaesar1.github.io/torq/",
+    stack: [T.typescript, plain("Swift"), T.kotlin, T.cloudflare, T.react, T.npm],
+    bullets: [
+      { lead: "Signed.", text: "The CLI signs each bundle. The Swift and Kotlin module on the device checks the ECDSA P-256 signature, the SHA-256, the Hermes bytecode version and the framework id before it runs anything." },
+      { lead: "Rolls back.", text: "An update that throws or dies in its first 5 seconds goes back to the last good bundle, and that device never retries it. Rollouts are staged, and the percentage only goes up." },
+      { lead: "Checks.", text: "Background checks pause a bad rollout and raise an alert in an inbox, with Slack, Discord, webhook and email notifications. Passkey sign-in, team roles and tokens; a React console for all of it is in review." },
+      { lead: "Self-hosted.", text: "A Worker with D1 and R2 on your own Cloudflare account. The CLI and the native module are on npm as torq-cli and nitro-ui-torq." },
+      { lead: "Tested.", text: "Unit tests in the Workers runtime, Swift and Kotlin native tests and an end-to-end harness." },
+    ],
+  },
+  {
+    title: "Lullaby",
+    desc: "A self-hostable sign-in service: an OAuth 2.0 and OpenID Connect provider in one Rust binary. Pre-1.0, in development.",
+    github: "https://github.com/VanitasCaesar1/Lullaby",
+    href: "https://vanitascaesar1.github.io/lullaby/",
+    stack: [T.rust, T.postgres, T.redis, T.react, T.docker],
+    bullets: [
+      { lead: "Sign-in.", text: "Password, email codes, magic links, SMS, passkeys, Google and Apple, upstream OpenID Connect and LDAP, with TOTP and passkey second factors and adaptive MFA." },
+      { lead: "OAuth.", text: "Authorization code with PKCE, refresh token rotation, device flow, pushed authorization requests and dynamic client registration." },
+      { lead: "Organizations.", text: "SAML and OIDC single sign-on and SCIM directory sync for each organization." },
+      { lead: "Operations.", text: "An admin console with a hash-chained audit log, and webhooks. The same class as Keycloak, Zitadel and Logto, on PostgreSQL and Redis." },
+    ],
+  },
+  {
     title: "hoarding.top",
     desc: "Paid leaderboards for the world, your country and your city, where what you pay is your rank.",
     href: "https://hoarding.top",
