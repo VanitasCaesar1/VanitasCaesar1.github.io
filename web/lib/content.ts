@@ -160,9 +160,9 @@ export const projects: Row[] = [
     bullets: [
       { lead: "Signed.", text: "The CLI signs each bundle. The Swift and Kotlin module on the device checks the ECDSA P-256 signature, the SHA-256, the Hermes bytecode version and the framework id before it runs anything." },
       { lead: "Rolls back.", text: "An update that throws or dies in its first 5 seconds goes back to the last good bundle, and that device never retries it. Rollouts are staged, and the percentage only goes up." },
-      { lead: "Checks.", text: "Background checks pause a bad rollout and raise an alert in an inbox, with Slack, Discord, webhook and email notifications. Passkey sign-in, team roles and tokens; a React console for all of it is in review." },
-      { lead: "Self-hosted.", text: "A Worker with D1 and R2 on your own Cloudflare account. The CLI and the native module are on npm as torq-cli and nitro-ui-torq." },
-      { lead: "Tested.", text: "Unit tests in the Workers runtime, Swift and Kotlin native tests and an end-to-end harness." },
+      { lead: "Checks.", text: "Background checks pause a bad rollout and raise an alert in an inbox, with Slack, Discord, webhook and email notifications. A React console with passkey sign-in, team roles, tokens and an audit log runs all of it." },
+      { lead: "Self-hosted.", text: "A Worker with D1 and R2 on your own Cloudflare account, or one Bun server on SQLite and a folder. The CLI and the native module are on npm as torq-cli and nitro-ui-torq, at 0.2.1." },
+      { lead: "Tested.", text: "Unit tests in the Workers runtime, Swift and Kotlin native tests, and an end-to-end harness that passes 198 of 198 checks." },
     ],
   },
   {
@@ -176,6 +176,19 @@ export const projects: Row[] = [
       { lead: "OAuth.", text: "Authorization code with PKCE, refresh token rotation, device flow, pushed authorization requests and dynamic client registration." },
       { lead: "Organizations.", text: "SAML and OIDC single sign-on and SCIM directory sync for each organization." },
       { lead: "Operations.", text: "An admin console with a hash-chained audit log, and webhooks. The same class as Keycloak, Zitadel and Logto, on PostgreSQL and Redis." },
+      { lead: "Hardened.", text: "Built against OWASP ASVS: a threat model, rate limits per account, limits on request size and time, salted Argon2id backup codes, and releases that are signed and ship with an SBOM." },
+    ],
+  },
+  {
+    title: "Narada",
+    desc: "A self-hosted chat server your app plugs into. Your backend owns the users and decides who may talk to whom. Pre-0.1, in development.",
+    github: "https://github.com/VanitasCaesar1/narada",
+    stack: [T.elixir, T.phoenix, T.postgres, T.typescript, T.docker],
+    bullets: [
+      { lead: "Messaging.", text: "Rooms, members and messages, kept in sync on every client over WebSockets, with attachments in S3-compatible storage and clustering across nodes." },
+      { lead: "Your sign-in.", text: "Clients connect with your own HS256 or OpenID Connect tokens, and an admin API lets your backend manage rooms and members." },
+      { lead: "Hardened.", text: "Rate limits on every route and socket event, fuzzed request parsers and socket frames, a load test in CI, a threat model and an ASVS level 2 checklist." },
+      { lead: "Client SDK.", text: "A TypeScript SDK with an offline outbox, a local cache and realtime sync, for the web and React Native." },
     ],
   },
   {
