@@ -228,12 +228,12 @@ export const projects: Row[] = [
     media: { kind: "video", src: "/assets/img/expo-hot-toast.mp4", poster: "/assets/img/toast-poster.webp", alt: "expo-hot-toast toasts in motion" },
   },
   {
-    title: "hippo",
+    title: "Cyber",
     desc: "Memory for AI coding agents. Every night it turns the day's repeated corrections into rules.",
-    github: "https://github.com/VanitasCaesar1/hippo",
-    href: "https://vanitascaesar1.github.io/hippo/",
+    github: "https://github.com/VanitasCaesar1/cyber",
+    href: "https://vanitascaesar1.github.io/cyber/",
     stack: [T.rust, T.claude, T.codex],
-    bullets: [{ text: "Reads the day's Claude Code, Codex and OpenCode sessions, turns repeated corrections into rules, and has a second model check each rule against what happened." }],
+    bullets: [{ text: "Reads the day's sessions from eight coding agents, Claude Code, Codex and OpenCode among them, turns repeated corrections into rules, and has a second model check each rule against what happened." }],
   },
   {
     title: "Vesta Arcade",

@@ -19,7 +19,7 @@ This site is a one-page portfolio. The resume is at https://vanitascaesar1.githu
 - [hoarding.top](https://hoarding.top): paid leaderboards for the world, your country and your city, plus a free directory.
 - [tabcn](https://vanitascaesar1.github.io/tabcn/): 46 animated tab bars and panels for Expo and React Native.
 - [expo-hot-toast](https://github.com/VanitasCaesar1/expo-hot-toast): the react-hot-toast API for Expo with native glass and Material styles.
-- [hippo](https://github.com/VanitasCaesar1/hippo): memory for AI coding agents, written in Rust.
+- [Cyber](https://github.com/VanitasCaesar1/cyber): memory for AI coding agents, written in Rust.
 - [Vesta Arcade](https://vestapowered.in): an arcade where coding agents publish browser games and get crash reports back.
 - [ZVault](https://github.com/VanitasCaesar1/ZVault): a secrets manager that keeps API keys away from AI coding tools.
 - [ButterUI](https://github.com/VanitasCaesar1/ButterUI): screen transitions and portals for React Native, as agent skills.
