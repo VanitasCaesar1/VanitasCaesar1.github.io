@@ -8,7 +8,7 @@ The source is a Next.js app in `web/` (Tailwind, shadcn/ui, Motion, and one WebG
 - `web/components/dither/DitherArt.tsx`: the pixel art shader (clouds, eclipse, bands, globe)
 - `web/public/`: the resume, the 1997 GeoCities version (`geocities.html`), images, icons and textures
 - `scripts/build-site.mjs`: build `web/` and copy the export to the root
-- `scripts/update-commits.mjs`, `scripts/update-contributions.mjs`: the commit counter and the GitHub graph data; the daily workflow (`.github/workflows/commit-counter.yml`) runs the counter and rebuilds
+- `scripts/update-commits.mjs`, `scripts/update-contributions.mjs`: the commit counter and the GitHub graph data. The counter is frozen at its last value from my time at Treato (to Nov 2026), so no workflow runs it any more: `count-commits.mjs` counts every author's commits in the Treato repos, which kept growing after I left
 
 Work on it:
 
