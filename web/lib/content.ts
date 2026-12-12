@@ -49,8 +49,9 @@ export const T = {
 const plain = (name: string): Tech => ({ name });
 
 export const facts: { strong: string; soft: string }[] = [
+  { strong: "Borrro", soft: "co-founder and CTO, since Oct 2026" },
   { strong: "Treato", soft: "built it from 0 to 1, Oct 2024 – Nov 2026" },
-  { strong: "3,560", soft: "commits since March 2025" },
+  { strong: "3,560", soft: "Treato commits, Mar 2025 – Nov 2026" },
   { strong: "React Native, Go, Rust, Postgres", soft: "stack" },
   { strong: "LLM agents", soft: "tool calling, guardrails, evals" },
   { strong: "BCA", soft: "Adikavi Nannaya University, 2025" },
@@ -64,6 +65,7 @@ export const links = [
   { label: "X", href: "https://x.com/phantommenace_x", icon: "x" },
   { label: "Email", href: `mailto:${EMAIL}`, icon: "mail" },
   { label: "Resume", href: "/resume.html", icon: "file" },
+  { label: "borrro.com", href: "https://borrro.com", icon: "globe" },
   { label: "treato.cloud", href: "https://treato.cloud", icon: "globe" },
 ] as const;
 
@@ -85,6 +87,19 @@ export type Row = {
 };
 
 export const experience: Row[] = [
+  {
+    title: "Co-founder and CTO",
+    at: "Borrro",
+    atHref: "https://borrro.com",
+    meta: ["India", "Oct 2026 – now"],
+    stack: [T.expo, T.rn, T.next, T.typescript, plain("Convex"), T.rust, T.razorpay, T.docker],
+    bullets: [
+      { text: "Co-founded Borrro, a marketplace where neighbours rent each other the things they only need for a while, and built all of its software: about 1,050 commits since October 2026." },
+      { text: "A renter and owner app in React Native and Expo, a Next.js web app with an operations console, and a NitroUI staff app for support, reports, payouts and audit, all on one Convex backend." },
+      { text: "Money runs through a ledger the server owns: Razorpay, a refundable deposit kept on its own line, and booking, handover, return, claims and disputes tied to one booking record." },
+      { text: "Sign-in runs on Lullaby, my own OpenID Connect provider. borrro.com has been live with a founding-member waitlist since November 2026." },
+    ],
+  },
   {
     title: "Full-stack engineer (AI)",
     at: "Treato",
@@ -137,7 +152,7 @@ export const projects: Row[] = [
       { value: "1", label: "identity across patient, doctor and clinic" },
     ],
     bullets: [
-      { lead: "Mobile.", text: "Patient and doctor apps in React Native and Expo: booking, family records, in-app chat and LiveKit video visits." },
+      { lead: "Mobile.", text: "Treato Health for patients and Treato Doc for doctors, in React Native and Expo: booking, family records, in-app chat and LiveKit video visits. Both are live on the App Store and Google Play." },
       { lead: "Backend.", text: "The core API in Go (Fiber) on PostgreSQL: REST plus a read-only GraphQL layer, RabbitMQ between services." },
       { lead: "Auth.", text: "A Rust service for phone OTP and passkeys." },
       { lead: "AI.", text: "Maya, an LLM agent in Go with tool calling. It explains reports in plain words, keeps a health diary and drafts a brief before a visit." },
@@ -218,6 +233,14 @@ export const projects: Row[] = [
     media: { kind: "video", src: "/assets/img/tabcn.mp4", poster: "/assets/img/tabcn-poster.webp", alt: "tabcn tab bars in motion" },
   },
   {
+    title: "Persona",
+    desc: "A face for your AI assistant: a 3D head on a soft body, one joystick and ten expressions, for React Native and the web.",
+    github: "https://github.com/VanitasCaesar1/persona",
+    href: "https://vanitascaesar1.github.io/persona/",
+    stack: [T.expo, T.rn, T.typescript, T.npm],
+    bullets: [{ text: "Drawn in code: Skia on React Native, so it runs in Expo Go, and SVG with Motion on the web. No Rive file and no native module of its own." }],
+  },
+  {
     title: "expo-hot-toast",
     desc: "The react-hot-toast API for Expo: Liquid Glass on iOS 26, Material 3 on Android, frosted glass on the web.",
     github: "https://github.com/VanitasCaesar1/expo-hot-toast",
@@ -233,7 +256,7 @@ export const projects: Row[] = [
     github: "https://github.com/VanitasCaesar1/cyber",
     href: "https://vanitascaesar1.github.io/cyber/",
     stack: [T.rust, T.claude, T.codex],
-    bullets: [{ text: "Reads the day's sessions from eight coding agents, Claude Code, Codex and OpenCode among them, turns repeated corrections into rules, and has a second model check each rule against what happened." }],
+    bullets: [{ text: "Reads the day's sessions from Claude Code, Codex, Cursor, Gemini CLI, OpenCode and DeepSeek Harness, turns repeated corrections into rules, and has a second model check each rule against what happened." }],
   },
   {
     title: "Vesta Arcade",

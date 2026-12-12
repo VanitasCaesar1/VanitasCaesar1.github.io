@@ -15,7 +15,7 @@ const site = "https://vanitascaesar1.github.io";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: "Chakravarthi Chintapatla",
-  description: "Chakravarthi Chintapatla, full-stack engineer. Built Treato end to end: mobile apps, Go backend, Rust auth and Maya, an LLM agent.",
+  description: "Chakravarthi Chintapatla, full-stack engineer and co-founder and CTO of Borrro. Built Treato end to end: mobile apps, Go backend, Rust auth and Maya, an LLM agent.",
   openGraph: {
     title: "Chakravarthi Chintapatla",
     description: "Full-stack engineer. Apps, backends and the AI inside them. Built Treato from 0 to 1.",

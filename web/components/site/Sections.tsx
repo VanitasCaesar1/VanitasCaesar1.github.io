@@ -120,7 +120,6 @@ export function Contact() {
         Building something?{" "}
         <a href={`mailto:${EMAIL}`} className="underline decoration-dotted decoration-[rgb(170_180_255/0.75)] decoration-2 underline-offset-[7px] transition-colors hover:text-white hover:decoration-solid">Let&apos;s talk.</a>
       </h2>
-      <p className="relative mt-2.5 text-muted-foreground">Open to full-stack, mobile and AI engineering roles.</p>
       <motion.a
         ref={ref}
         href={`mailto:${EMAIL}`}

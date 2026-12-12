@@ -120,7 +120,7 @@ export function RightRail() {
   return (
     <aside aria-label="Status" className="relative hidden min-[1100px]:block">
       <div data-rail className="sticky top-24 px-8">
-        <p className="text-small text-foreground">Open to new roles</p>
+        <p className="text-small text-foreground">Building Borrro</p>
         <p className="mt-3.5 text-[13px] leading-normal text-muted-foreground">
           India
           <br />

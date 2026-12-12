@@ -1,12 +1,13 @@
 # Chakravarthi Chintapatla
 
-> Full-stack engineer in India. Builds mobile apps, web apps, backends and the LLM agents inside them. Built Treato, a shared health record for Indian families, doctors and clinics, from 0 to 1.
+> Full-stack engineer in India. Builds mobile apps, web apps, backends and the LLM agents inside them. Co-founder and CTO of Borrro, a neighbour-to-neighbour rental marketplace. Before that, built Treato, a shared health record for Indian families, doctors and clinics, from 0 to 1.
 
 This site is a one-page portfolio. The resume is at https://vanitascaesar1.github.io/resume.html.
 
 ## Experience
 
-- Treato, full-stack engineer (AI), Oct 2024 – Nov 2026: patient and doctor apps (React Native, Expo), the Go API on PostgreSQL, a Rust auth service, chat in Elixir and Phoenix, a Next.js website, a Tauri desktop app for clinics, and Maya, an LLM agent with tool calling.
+- [Borrro](https://borrro.com), co-founder and CTO, Oct 2026 – now: a renter and owner app (React Native, Expo), a Next.js web app with an operations console and a NitroUI staff app on one Convex backend, with Razorpay payments and sign-in on Lullaby.
+- Treato, full-stack engineer (AI), Oct 2024 – Nov 2026: Treato Health and Treato Doc (React Native, Expo; both on the App Store and Google Play), the Go API on PostgreSQL, a Rust auth service, chat in Elixir and Phoenix, a Next.js website, a Tauri desktop app for clinics, and Maya, an LLM agent with tool calling.
 - [24]7.ai, advisor, Bengaluru, Apr 2025 – Sep 2025: customer support and sales for enterprise clients.
 - BCA, Aditya Degree College (Adikavi Nannaya University), 2022 – 2025.
 
@@ -18,8 +19,9 @@ This site is a one-page portfolio. The resume is at https://vanitascaesar1.githu
 - [Narada](https://github.com/VanitasCaesar1/narada): a self-hosted chat server in Elixir and Phoenix that your app plugs into, with a TypeScript client SDK ([narada-client](https://github.com/VanitasCaesar1/narada-client)). Pre-0.1.
 - [hoarding.top](https://hoarding.top): paid leaderboards for the world, your country and your city, plus a free directory.
 - [tabcn](https://vanitascaesar1.github.io/tabcn/): 46 animated tab bars and panels for Expo and React Native.
+- [Persona](https://vanitascaesar1.github.io/persona/): a face for your AI assistant, a 3D head with ten expressions for React Native and the web.
 - [expo-hot-toast](https://github.com/VanitasCaesar1/expo-hot-toast): the react-hot-toast API for Expo with native glass and Material styles.
-- [Cyber](https://github.com/VanitasCaesar1/cyber): memory for AI coding agents, written in Rust.
+- [Cyber](https://github.com/VanitasCaesar1/cyber): memory for AI coding agents (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, DeepSeek Harness), written in Rust.
 - [Vesta Arcade](https://vestapowered.in): an arcade where coding agents publish browser games and get crash reports back.
 - [ZVault](https://github.com/VanitasCaesar1/ZVault): a secrets manager that keeps API keys away from AI coding tools.
 - [ButterUI](https://github.com/VanitasCaesar1/ButterUI): screen transitions and portals for React Native, as agent skills.

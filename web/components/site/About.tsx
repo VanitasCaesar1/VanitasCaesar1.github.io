@@ -8,7 +8,7 @@ const em = "font-medium text-foreground underline decoration-dotted decoration-[
 export function About() {
   return (
     <>
-      <div className="border-b border-line px-6 py-3 text-[13.5px] min-[1100px]:hidden">Open to new roles</div>
+      <div className="border-b border-line px-6 py-3 text-[13.5px] min-[1100px]:hidden">Building Borrro</div>
       <section id="about" className="relative border-b border-line px-4 pt-9 pb-10 sm:px-6">
         <DitherArt scene="eclipse" className="pointer-events-none absolute top-0 right-0 hidden h-full w-[46%] sm:block" />
         <p className="relative max-w-155 text-[15.5px] leading-[1.75] text-muted-foreground">
