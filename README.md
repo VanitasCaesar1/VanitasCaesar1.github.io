@@ -1,14 +1,17 @@
 # vanitascaesar1.github.io
 
-Chakravarthi Chintapatla's homepage.
+Chakravarthi Chintapatla's portfolio: a sunlit table seen from straight above, with something I made on every part of it. The pointer is the sun. Pick an object up, turn it, and it does what the project does.
 
-The source is a Next.js app in `web/` (Tailwind, shadcn/ui, Motion, and one WebGL shader for the dithered pixel art). It is exported as static files and copied to the repo root, which GitHub Pages serves (branch `main`, folder `/`). The files at the root other than `web/`, `scripts/`, `.github/` and this README are generated: edit `web/`, not them.
+The source is a Next.js app in `web/` (Tailwind, Radix Dialog, and three.js for the table). It is exported as static files and copied to the repo root, which GitHub Pages serves (branch `main`, folder `/`). The files at the root other than `web/`, `scripts/` and this README are generated: edit `web/`, not them.
 
 - `web/lib/content.ts`: every word on the page
-- `web/components/dither/DitherArt.tsx`: the pixel art shader (clouds, eclipse, bands, globe)
-- `web/public/`: the resume, the 1997 GeoCities version (`geocities.html`), images, icons and textures
-- `scripts/build-site.mjs`: build `web/` and copy the export to the root
-- `scripts/update-commits.mjs`, `scripts/update-contributions.mjs`: the commit counter and the GitHub graph data. The counter is frozen at its last value from my time at Treato (to Nov 2026), so no workflow runs it any more: `count-commits.mjs` counts every author's commits in the Treato repos, which kept growing after I left
+- `web/lib/table/`: the table. `stage.ts` draws it, `rigs.ts` moves the parts of an object, `layout.ts` says where each one lies, `sound.ts` and `tune.ts` make the sounds, `prints.ts` paints on objects
+- `web/components/table/`: picking up, putting back, and what you can do with each object
+- `web/public/table/`: the models. `<id>.glb` lies on the table, `<id>-hand.glb` has finer textures and loads when it is picked up, `<id>.webp` is its picture for the first second and for browsers without 3D
+- `web/public/work/`: pictures of the websites
+- `web/app/resume/`: the resume
+
+Without WebGL, JavaScript or with data saver on, the page is a table of pictures with the same words.
 
 Work on it:
 
@@ -17,4 +20,13 @@ cd web && npm install && npm run dev        # http://localhost:3000
 node scripts/build-site.mjs                 # before committing: refresh the root
 ```
 
-Credits: icons from Simple Icons (CC0); cloud and ocean textures from NASA Blue Marble (public domain), via the three.js examples; Geist fonts under the SIL Open Font License.
+Keep it current:
+
+```sh
+node scripts/update-contributions.mjs       # a year of GitHub, for the back of my picture
+cd web && node ../scripts/shoot-sites.mjs   # photograph the live websites again
+cd web && node ../scripts/shoot-table.mjs http://localhost:3000        # after changing a model or the layout
+swift scripts/resume-pdf.swift http://localhost:3000/resume web/public/Chakravarthi_Chintapatla_Resume.pdf
+```
+
+Credits: the drill, tin, frame, bust, elephant and controller are from [Poly Haven](https://polyhaven.com) and the bread from [ambientCG](https://ambientcg.com), all CC0. Everything else on the table was modelled for this page in Blender. Anek Latin is under the SIL Open Font License.
