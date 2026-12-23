@@ -1,6 +1,8 @@
 // Photographs the objects on the table one at a time, exactly as the live version first draws them. The page shows these
-// pictures until the 3D is up, and for good where there is none. It also takes the outline on the 404 page and og.png.
+// pictures until the 3D is up, and for good where there is none. A tiny blurred copy of each goes into the page itself,
+// so that no object is ever missing while its picture loads. It also takes the outline on the 404 page and og.png.
 // Usage: run the dev server (cd web && npm run dev), then: node scripts/shoot-table.mjs [http://localhost:3000]
+// Only the blurred copies, from the pictures there are: node scripts/shoot-table.mjs --blur
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -11,6 +13,18 @@ const { webkit } = need("playwright-core");
 const sharp = need("sharp");
 const out = join(root, "web/public/table"), list = join(root, "web/lib/table/models.json");
 const models = JSON.parse(readFileSync(list, "utf8"));
+
+const blur = async (picture) => {
+  const { width, height } = await sharp(picture).metadata();
+  const tiny = await sharp(picture).resize(width > height * 2 ? 112 : 56).blur(1.2).webp({ quality: 30, alphaQuality: 60, effort: 6 }).toBuffer(); // blurred here, because browsers enlarge a small sharp copy in blocks
+  return `data:image/webp;base64,${tiny.toString("base64")}`;
+};
+const save = () => writeFileSync(list, JSON.stringify(models, null, 2).replace(/\[\s+([-\d.]+),\s+([-\d.]+),\s+([-\d.]+),\s+([-\d.]+)\s+\]/g, "[$1, $2, $3, $4]") + "\n");
+if (process.argv.includes("--blur")) {
+  for (const id of Object.keys(models)) models[id].blur = await blur(join(out, `${id}.webp`));
+  save();
+  process.exit();
+}
 
 const browser = await webkit.launch();
 const live = async (viewport, deviceScaleFactor) => {
@@ -70,10 +84,11 @@ for (const [id, p] of Object.entries(shots)) {
   const { box, webp } = await trim(Buffer.from(p.url.split(",")[1], "base64"));
   writeFileSync(join(out, `${id}.webp`), webp);
   total += webp.length;
+  if (id !== "gone") models[id].blur = await blur(webp);
   if (id !== "gone") models[id].still = [(p.x + box.left / p.dpr) / p.w, (p.y + box.top / p.dpr) / p.w, box.width / p.dpr / p.w, box.height / p.dpr / p.w].map((n) => +n.toFixed(4));
   console.log(id.padEnd(15), `${box.width}x${box.height}`.padEnd(11), `${Math.round(webp.length / 1024)} KB`);
 }
-writeFileSync(list, JSON.stringify(models, null, 2).replace(/\[\s+([-\d.]+),\s+([-\d.]+),\s+([-\d.]+),\s+([-\d.]+)\s+\]/g, "[$1, $2, $3, $4]") + "\n");
+save();
 console.log("all of them    ", `${Math.round(total / 1024)} KB`);
 await page.close();
 

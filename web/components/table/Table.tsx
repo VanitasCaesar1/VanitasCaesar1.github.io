@@ -79,8 +79,17 @@ export function Table({ children }: { children: ReactNode }) {
     };
     const begin = () => { surface.style.display = ""; void start().catch(() => {}); };
     surface.addEventListener("webglcontextrestored", begin); // a phone may take the graphics away while the page is out of sight, and give them back
-    const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200));
-    idle(begin);
+    // Every object has its sharp picture before any 3D is fetched, those on screen first: the 3D files are far larger, and would hold the pictures up
+    const pictures = [...el.querySelectorAll<HTMLImageElement>(".still")];
+    const there = (i: HTMLImageElement) => i.complete || new Promise((done) => { i.addEventListener("load", done, { once: true }); i.addEventListener("error", done, { once: true }); });
+    const seconds = (n: number) => new Promise((done) => setTimeout(done, n * 1000));
+    void (async () => {
+      await Promise.race([Promise.all(pictures.filter((i) => i.loading === "eager" || i.getBoundingClientRect().top < innerHeight).map(there)), seconds(10)]);
+      pictures.forEach((i) => { i.loading = "eager"; });
+      await Promise.race([Promise.all(pictures.map(there)), seconds(20)]); // one that hangs does not keep the 3D away
+      if (gone) return;
+      (window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200)))(begin);
+    })();
     return () => { gone = true; seen.disconnect(); surface.removeEventListener("webglcontextrestored", begin); removeEventListener("pointermove", byPointer); removeEventListener("scroll", byScroll); made?.dispose(); stage.current = null; };
   }, []);
 
@@ -196,8 +205,10 @@ function One({ id, eager, pick, drop, on }: OneProps) {
       onPointerUp={letGo} onPointerCancel={letGo}
     >
       <span className="slot">
+        {/* eslint-disable-next-line @next/next/no-img-element -- part of the page itself, so something lies here from the first moment */}
+        {still && s.blur && <img className="blur" src={s.blur} style={still} alt="" draggable={false} />}
         {/* eslint-disable-next-line @next/next/no-img-element -- a plain file that the 3D version covers */}
-        {still && s.still && <img className="still" src={`/table/${id}.webp`} style={still} width={Math.round(s.still[2] * 600)} height={Math.round(s.still[3] * 600)} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" draggable={false} />}
+        {still && s.still && <img className="still" src={`/table/${id}.webp`} style={still} width={Math.round(s.still[2] * 600)} height={Math.round(s.still[3] * 600)} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "low" : undefined} decoding="async" draggable={false} suppressHydrationWarning />}
       </span>
       <span className="label">
         <b><span>{t.label ?? t.name}</span></b> {t.line}
