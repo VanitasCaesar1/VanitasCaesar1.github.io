@@ -13,7 +13,7 @@ export type Rig = (t: Thing, dt: number, calm: boolean) => boolean;
 type Spec = {
   id: string;
   slot: HTMLElement; // the box on the page this object fills, edge to edge in width
-  src: string;
+  src: () => Promise<ArrayBuffer>;
   close?: string; // the same model with finer textures, fetched when it is picked up
   contact: string; // baked shade where the object meets the table
   patch: number; // width of that shade, in object widths
@@ -21,6 +21,7 @@ type Spec = {
   room?: number; // how much of the space in the hand it takes, 1 unless told
   tilt?: number; // degrees, lying on the table
   picture?: string; // put this image on the material called "canvas"
+  closePicture?: string; // and this one in the hand
   look?: boolean; // turns to face the pointer while it is held
   leave?: string[]; // parts that stay on the table when it is picked up: crumbs, a knife
   rig?: Rig;
@@ -236,8 +237,8 @@ export class Stage {
 
   // ── Objects ──
 
-  private async model(src: string | ArrayBuffer, spec: Spec) {
-    const [gltf, picture] = await Promise.all([typeof src === "string" ? this.loader.loadAsync(src) : this.loader.parseAsync(src, ""), spec.picture ? this.images.loadAsync(spec.picture) : null]);
+  private async model(src: Promise<ArrayBuffer>, spec: Spec, print = spec.picture) {
+    const [gltf, picture] = await Promise.all([src.then((file) => this.loader.parseAsync(file, "")), print ? this.images.loadAsync(print) : null]);
     if ((await gltf.parser.getDependencies("texture")).includes(null)) throw new Error("a picture on it did not load"); // the loader only warns, and it would lie there plain white
     const body = gltf.scene, parts = new Map<string, T.Object3D>(), sharp = Math.min(8, this.r.capabilities.getMaxAnisotropy());
     if (picture) Object.assign(picture, { colorSpace: T.SRGBColorSpace, flipY: false, anisotropy: sharp });
@@ -260,7 +261,7 @@ export class Stage {
   }
 
   async add(spec: Spec) {
-    const [{ body, parts, size, left, grip }, contact] = await Promise.all([this.model(spec.src, spec), this.images.loadAsync(spec.contact)]);
+    const [{ body, parts, size, left, grip }, contact] = await Promise.all([this.model(spec.src(), spec), this.images.loadAsync(spec.contact)]);
     if (this.dead) return;
     const root = new T.Group();
     root.add(body);
@@ -297,7 +298,7 @@ export class Stage {
     if (!t.file || t.fine) return;
     t.fine = "loading";
     try {
-      const fine = await this.model(await t.file, t), maps = new Set<T.Texture>();
+      const fine = await this.model(t.file, t, t.closePicture), maps = new Set<T.Texture>();
       fine.body.traverse((m) => { if (m instanceof T.Mesh) for (const v of Object.values(m.material)) if (v instanceof T.Texture) maps.add(v); });
       for (const map of maps) { // one a frame, so that turning it stays smooth
         if (this.dead || this.holding !== t.id) break;

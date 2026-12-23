@@ -41,8 +41,20 @@ export function Table({ children }: { children: ReactNode }) {
     const byScroll = () => { const p = Math.min(1, scrollY / Math.max(1, el.offsetHeight - innerHeight * 0.4)); made?.point(-0.75 + p * 1.5, 0.3 - p * 0.5); };
     const byPointer = (e: PointerEvent) => { if (e.pointerType === "mouse") made?.point((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); };
 
+    const code = () => Promise.all([import("@/lib/table/stage"), import("@/lib/table/rigs")]);
     const start = async () => {
-      const [{ Stage }, { rigs }] = await Promise.all([import("@/lib/table/stage"), import("@/lib/table/rigs")]);
+      // What is on screen comes first. Four files at a time, or none of them would be whole until all of them nearly are.
+      const near = order.filter((id) => { const { top, bottom } = el.querySelector(`[data-id="${id}"]`)!.getBoundingClientRect(); return bottom > 0 && top < innerHeight; }), rest = order.filter((id) => !near.includes(id));
+      const files = new Map<string, Promise<ArrayBuffer>>();
+      const lanes = Array.from({ length: 4 }, () => Promise.resolve());
+      const file = (id: string, turn = Promise.resolve()) => {
+        const asked = files.get(id) ?? turn.then(() => (gone ? Promise.reject() : fetch(`/table/${id}.glb`))).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)));
+        files.set(id, asked);
+        asked.catch(() => files.delete(id)); // so that it can be asked for again
+        return asked;
+      };
+      [...near, ...rest].forEach((id, i) => { lanes[i % 4] = file(id, lanes[i % 4]).then(() => {}, () => {}); });
+      const [{ Stage }, { rigs }] = await code();
       if (gone) return;
       const gl = surface.getContext("webgl2", { antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
       if (!gl) return;
@@ -56,13 +68,12 @@ export function Table({ children }: { children: ReactNode }) {
       if (process.env.NODE_ENV === "development") Object.assign(window, { stage: mine }); // for scripts/shoot-table.mjs
       const spec = (id: string) => {
         const slot = el.querySelector<HTMLElement>(`[data-id="${id}"] .slot`)!, { patch } = shapes[id], { tilt, pose, room, leave } = places[id], base = `/table/${id}`;
-        return { id, slot, src: `${base}.glb`, close: `${base}-hand.glb`, contact: `${base}-shade.webp`, patch, tilt, pose, room, leave, rig: rigs[id]?.(), look: id === "persona", picture: id === "me" ? "/table/portrait.webp" : undefined };
+        return { id, slot, src: () => file(id), close: `${base}-hand.glb`, contact: `${base}-shade.webp`, patch, tilt, pose, room, leave, rig: rigs[id]?.(), look: id === "persona", ...(id === "me" && { picture: "/table/portrait-small.webp", closePicture: "/table/portrait.webp" }) };
       };
       const over = () => gone || made !== mine; // the page was left, or the graphics were taken away: whatever is still loading is for nobody
       const missing: string[] = [];
       const fetchOne = async (id: string) => { try { await mine.add(spec(id)); } catch { missing.push(id); return; } if (!over()) setHere((all) => [...all, id]); };
-      // What is on screen first, all together; then the rest, two at a time
-      const near = order.filter((id) => { const { top, bottom } = el.querySelector(`[data-id="${id}"]`)!.getBoundingClientRect(); return bottom > 0 && top < innerHeight; }), rest = order.filter((id) => !near.includes(id));
+      // What is on screen is unpacked all together; then the rest, two at a time, so that the page goes on scrolling
       await Promise.allSettled(near.map(fetchOne));
       if (over()) return;
       setLive(true);
@@ -79,16 +90,15 @@ export function Table({ children }: { children: ReactNode }) {
     };
     const begin = () => { surface.style.display = ""; void start().catch(() => {}); };
     surface.addEventListener("webglcontextrestored", begin); // a phone may take the graphics away while the page is out of sight, and give them back
-    // Every object has its sharp picture before any 3D is fetched, those on screen first: the 3D files are far larger, and would hold the pictures up
+    // The objects on screen have their sharp picture before any 3D is fetched, which is larger and would hold the pictures up. The others are blurred until they are scrolled to, or their 3D is here.
     const pictures = [...el.querySelectorAll<HTMLImageElement>(".still")];
     const there = (i: HTMLImageElement) => i.complete || new Promise((done) => { i.addEventListener("load", done, { once: true }); i.addEventListener("error", done, { once: true }); });
     const seconds = (n: number) => new Promise((done) => setTimeout(done, n * 1000));
+    void code().catch(() => {}); // meanwhile
     void (async () => {
-      await Promise.race([Promise.all(pictures.filter((i) => i.loading === "eager" || i.getBoundingClientRect().top < innerHeight).map(there)), seconds(10)]);
-      pictures.forEach((i) => { i.loading = "eager"; });
-      await Promise.race([Promise.all(pictures.map(there)), seconds(20)]); // one that hangs does not keep the 3D away
+      await Promise.race([Promise.all(pictures.filter((i) => i.loading === "eager" || i.getBoundingClientRect().top < innerHeight).map(there)), seconds(10)]); // one that hangs does not keep the 3D away
       if (gone) return;
-      (window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200)))(begin);
+      begin();
     })();
     return () => { gone = true; seen.disconnect(); surface.removeEventListener("webglcontextrestored", begin); removeEventListener("pointermove", byPointer); removeEventListener("scroll", byScroll); made?.dispose(); stage.current = null; };
   }, []);
