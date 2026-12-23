@@ -36,6 +36,7 @@ type Shape = {
   deep: number; // how thick it is, in widths
   patch: number; // width of the shade under it, in widths
   still?: [x: number, y: number, w: number, h: number]; // where its picture goes, from the top left of its box, in widths
+  blur?: string; // a tiny copy of that picture, in the page from the start
 };
 /** Names in a column begin at the same edge, wherever the object above them lies. This is how far that is from the object's own. */
 export const indent = ({ at: [x] }: Place) => Math.max(...[72, 404, 752, 1092].filter((edge) => edge <= x)) - x;

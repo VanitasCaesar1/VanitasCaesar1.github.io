@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   trailingSlash: false,
   // Its cache missed a saved stylesheet, and both the dev server and a build showed the old one. Without it they take a few seconds longer.
-  experimental: { turbopackFileSystemCacheForDev: false, turbopackFileSystemCacheForBuild: false },
+  // The styles go into the page: as a file of their own they kept it blank until they had come too.
+  experimental: { turbopackFileSystemCacheForDev: false, turbopackFileSystemCacheForBuild: false, inlineCss: true },
   turbopack: {
     rules: {
       "*.css": {

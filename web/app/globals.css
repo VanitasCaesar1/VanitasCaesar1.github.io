@@ -78,8 +78,11 @@ main { overflow-x: clip; } /* what sticks out is cut off at the window's edge, n
 .thing { position: relative; display: block; color: inherit; text-decoration: none; -webkit-user-select: none; user-select: none; outline-offset: 10px; }
 .thing[data-wide] { grid-column: 1 / -1; }
 .slot { position: relative; display: block; width: calc(var(--cell) * 100%); margin-inline: auto; aspect-ratio: var(--ratio); }
-.still { position: absolute; max-width: none; pointer-events: none; }
-.thing[data-live] .still { visibility: hidden; }
+.still, .blur { position: absolute; max-width: none; pointer-events: none; }
+.blur { transition: opacity var(--base) var(--ease-out), visibility 0s var(--base); }
+.blur:has(+ .still[data-in]) { opacity: 0; visibility: hidden; }
+@media (scripting: none) { .blur { display: none; } } /* nothing would take it away */
+.thing[data-live] :is(.still, .blur) { visibility: hidden; }
 .label { display: block; margin-top: 16px; font-size: var(--text-small); line-height: 1.32; text-wrap: balance; color: #272623; } /* darker than the other small print: shadows fall on it */
 .label b { display: block; font-size: var(--text-body); font-weight: 600; color: var(--color-ink); letter-spacing: -0.005em; }
 .label b span { background: linear-gradient(var(--color-purple), var(--color-purple)) 0 100% / 0 1.5px no-repeat; transition: background-size var(--slow) var(--ease-out); }

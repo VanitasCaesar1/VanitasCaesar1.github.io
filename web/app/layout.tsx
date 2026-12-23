@@ -35,11 +35,15 @@ const person = {
   sameAs: links.map((l) => l.href).filter((h) => h.startsWith("https://")),
 };
 
+// Runs before the page's own script arrives: a picture that has loaded says so, and the blurred copy under it goes
+const arrived = `document.addEventListener("load",(e)=>{const t=e.target;if(t.classList&&t.classList.contains("still"))t.setAttribute("data-in","")},true)`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={anek.variable} data-scroll-behavior="smooth">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        <script dangerouslySetInnerHTML={{ __html: arrived }} />
         {children}
         <Retouche config={retouche} />
       </body>
