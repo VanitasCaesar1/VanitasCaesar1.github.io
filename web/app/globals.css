@@ -33,6 +33,7 @@
 }
 
 :root {
+  color-scheme: only light; /* see viewport in layout.tsx */
   --fast: 140ms;
   --base: 240ms;
   --slow: 420ms;

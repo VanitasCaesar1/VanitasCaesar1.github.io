@@ -16,10 +16,12 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/" },
   openGraph: { title, description, url: SITE, type: "website", images: [picture] },
+  other: { "darkreader-lock": "" }, // the same, for the Dark Reader extension
   twitter: { card: "summary_large_image", creator: "@phantommenace_x" },
 };
 
-export const viewport: Viewport = { themeColor: "#ecebe8", colorScheme: "light" };
+// "only": a browser that darkens every site would turn the words white, but not the 3D table they lie on
+export const viewport: Viewport = { themeColor: "#ecebe8", colorScheme: "only light" };
 
 const person = {
   "@context": "https://schema.org",
