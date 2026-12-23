@@ -7,7 +7,7 @@ The source is a Next.js app in `web/` (Tailwind, Radix Dialog, and three.js for 
 - `web/lib/content.ts`: every word on the page
 - `web/lib/table/`: the table. `stage.ts` draws it, `rigs.ts` moves the parts of an object, `layout.ts` says where each one lies, `sound.ts` and `tune.ts` make the sounds, `prints.ts` paints on objects
 - `web/components/table/`: picking up, putting back, and what you can do with each object
-- `web/public/table/`: the models. `<id>.glb` lies on the table, `<id>-hand.glb` has finer textures and loads when it is picked up, `<id>.webp` is its picture for the first second and for browsers without 3D
+- `web/public/table/`: the models. `<id>.glb` lies on the table, `<id>-hand.glb` has finer textures and all of its triangles, and loads when it is picked up, `<id>.webp` is its picture for the first second and for browsers without 3D
 - `web/public/work/`: pictures of the websites
 - `web/app/resume/`: the resume
 
