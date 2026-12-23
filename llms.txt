@@ -1,30 +1,30 @@
 # Chakravarthi Chintapatla
 
-> Full-stack engineer in India. Builds mobile apps, web apps, backends and the LLM agents inside them. Co-founder and CTO of Borrro, a neighbour-to-neighbour rental marketplace. Before that, built Treato, a shared health record for Indian families, doctors and clinics, from 0 to 1.
+> Full-stack engineer in India. Builds whole products: mobile apps, web apps, backends and the LLM agents inside them. Co-founder and CTO of Borrro, a marketplace where neighbours rent things from each other. Before that, built Treato, a shared health record for Indian families, doctors and clinics, from 0 to 1.
 
-This site is a one-page portfolio. The resume is at https://vanitascaesar1.github.io/resume.html.
+This site is a portfolio: a table seen from above, with an object on it for each project. The same words are on the page as text. The resume is at https://vanitascaesar1.github.io/resume.html.
 
 ## Experience
 
-- [Borrro](https://borrro.com), co-founder and CTO, Oct 2026 – now: a renter and owner app (React Native, Expo), a Next.js web app with an operations console and a NitroUI staff app on one Convex backend, with Razorpay payments and sign-in on Lullaby.
-- Treato, full-stack engineer (AI), Oct 2024 – Nov 2026: Treato Health and Treato Doc (React Native, Expo; both on the App Store and Google Play), the Go API on PostgreSQL, a Rust auth service, chat in Elixir and Phoenix, a Next.js website, a Tauri desktop app for clinics, and Maya, an LLM agent with tool calling.
-- [24]7.ai, advisor, Bengaluru, Apr 2025 – Sep 2025: customer support and sales for enterprise clients.
-- BCA, Aditya Degree College (Adikavi Nannaya University), 2022 – 2025.
+- [Borrro](https://borrro.com), co-founder and CTO, October 2026 to now: a renter and owner app (React Native, Expo), a Next.js web app with an operations console and a staff app in NitroUI, which builds native apps from React, on one Convex backend, with Razorpay payments and sign-in on Lullaby. About 1,290 commits. Not open yet: a waitlist since November 2026.
+- Treato, full-stack engineer (AI), remote, October 2024 to November 2026: Treato Health and Treato Doc (React Native, Expo; both on the App Store and Google Play), the Go API on PostgreSQL, a Rust auth service, chat in Elixir and Phoenix, a Next.js website, a Tauri desktop app for clinics, and Maya, an LLM agent with tool calling. 3,560 commits from March 2025 on.
+- [24]7.ai, advisor, Bengaluru, April to September 2025: customer support and sales for enterprise clients.
+- BCA, Aditya Degree College (Adikavi Nannaya University), 2022 to 2025.
 
 ## Projects
 
 - [Treato](https://treato.cloud): one shared health record for families, doctors and clinics in India.
-- [Torq](https://github.com/VanitasCaesar1/torq): over-the-air JavaScript updates for NitroUI apps, signed, staged and rolled back automatically, on your own Cloudflare account or self-hosted on Bun, with a team console. Version 0.2.1. Docs: https://vanitascaesar1.github.io/torq/
-- [Lullaby](https://github.com/VanitasCaesar1/Lullaby): a self-hostable OAuth 2.0 and OpenID Connect sign-in service in one Rust binary on PostgreSQL and Redis, built against OWASP ASVS. Pre-1.0. Docs: https://vanitascaesar1.github.io/lullaby/
+- [Torq](https://torq.vestapowered.in/): over-the-air JavaScript updates for NitroUI, React Native and Expo apps, signed, staged and rolled back automatically, on your own Cloudflare account or server, with a team console. Version 0.6.2 is on npm. Code: https://github.com/VanitasCaesar1/torq
+- [Lullaby](https://vanitascaesar1.github.io/lullaby/): a sign-in service you host yourself, an OAuth 2.0 and OpenID Connect provider in one Rust binary on PostgreSQL and Redis, built against OWASP ASVS. Pre-1.0. Code: https://github.com/VanitasCaesar1/lullaby
 - [Narada](https://github.com/VanitasCaesar1/narada): a self-hosted chat server in Elixir and Phoenix that your app plugs into, with a TypeScript client SDK ([narada-client](https://github.com/VanitasCaesar1/narada-client)). Pre-0.1.
 - [hoarding.top](https://hoarding.top): paid leaderboards for the world, your country and your city, plus a free directory.
-- [tabcn](https://vanitascaesar1.github.io/tabcn/): 46 animated tab bars and panels for Expo and React Native.
+- [tabcn](https://vanitascaesar1.github.io/tabcn/): 47 animated tab bars and 9 panels for Expo and React Native.
 - [Persona](https://vanitascaesar1.github.io/persona/): a face for your AI assistant, a 3D head with ten expressions for React Native and the web.
-- [expo-hot-toast](https://github.com/VanitasCaesar1/expo-hot-toast): the react-hot-toast API for Expo with native glass and Material styles.
-- [Cyber](https://github.com/VanitasCaesar1/cyber): memory for AI coding agents (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, DeepSeek Harness), written in Rust.
-- [Vesta Arcade](https://vestapowered.in): an arcade where coding agents publish browser games and get crash reports back.
-- [ZVault](https://github.com/VanitasCaesar1/ZVault): a secrets manager that keeps API keys away from AI coding tools.
-- [ButterUI](https://github.com/VanitasCaesar1/ButterUI): screen transitions and portals for React Native, as agent skills.
+- [expo-hot-toast](https://vanitascaesar1.github.io/expo-hot-toast/): the react-hot-toast API for Expo, with Liquid Glass on iOS 26 and Material 3 on Android.
+- [Cyber](https://cyber.vestapowered.in/): memory for AI coding agents, eight of them, among them Claude Code, Codex, Cursor and Gemini CLI. Version 1.0, written in Rust. Code: https://github.com/VanitasCaesar1/cyber
+- [Vesta Arcade](https://vestapowered.in): an arcade where coding agents publish browser games and get players' crashes back as reports. Code: https://github.com/VanitasCaesar1/vesta-arcade
+- [ZVault](https://github.com/VanitasCaesar1/ZVault): a secrets manager that keeps API keys away from AI coding tools: they see a reference, and the real key is filled in when the app runs.
+- [ButterUI](https://github.com/VanitasCaesar1/ButterUI): screen transitions and portals for React Native: agent skills and a small kit around react-native-screen-transitions and react-native-teleport.
 
 ## Elsewhere
 

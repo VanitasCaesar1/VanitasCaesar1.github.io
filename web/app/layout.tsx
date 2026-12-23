@@ -1,48 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import localFont from "next/font/local";
-import { Providers } from "@/components/site/Providers";
+import { Anek_Latin } from "next/font/google";
+import { Retouche } from "retouche-dev";
+import { EMAIL, SITE, links, picture } from "@/lib/content";
+import retouche from "@/retouche.config";
 import "./globals.css";
 
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: "italic" });
-const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: "500" });
-const pixel = localFont({ src: "./fonts/geist-pixel-square.woff2", variable: "--font-pixel-square", display: "swap" });
+const anek = Anek_Latin({ variable: "--font-anek", subsets: ["latin"] });
 
-const site = "https://vanitascaesar1.github.io";
+const title = "Chakravarthi Chintapatla";
+const description = "Co-founder and CTO of Borrro. Before that I built Treato from 0 to 1: the apps, the backend and the AI inside them. Everything I've made is on this table. Pick something up.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site),
-  title: "Chakravarthi Chintapatla",
-  description: "Chakravarthi Chintapatla, full-stack engineer and co-founder and CTO of Borrro. Built Treato end to end: mobile apps, Go backend, Rust auth and Maya, an LLM agent.",
-  openGraph: {
-    title: "Chakravarthi Chintapatla",
-    description: "Full-stack engineer. Apps, backends and the AI inside them. Built Treato from 0 to 1.",
-    url: site,
-    type: "website",
-    images: ["/assets/img/og.png"],
-  },
+  metadataBase: new URL(SITE),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: SITE, type: "website", images: [picture] },
   twitter: { card: "summary_large_image", creator: "@phantommenace_x" },
 };
 
-export const viewport: Viewport = { themeColor: "#09090b", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#ecebe8", colorScheme: "light" };
 
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Chakravarthi Chintapatla",
-  jobTitle: "Full-Stack Engineer (AI)",
-  url: `${site}/`,
-  sameAs: ["https://github.com/VanitasCaesar1", "https://www.linkedin.com/in/chintapatla-chakravarthi", "https://x.com/phantommenace_x"],
+  name: title,
+  jobTitle: "Co-founder and CTO",
+  worksFor: { "@type": "Organization", name: "Borrro", url: "https://borrro.com" },
+  email: `mailto:${EMAIL}`,
+  url: `${SITE}/`,
+  image: `${SITE}/assets/img/me.webp`,
+  sameAs: links.map((l) => l.href).filter((h) => h.startsWith("https://")),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrument.variable} ${caveat.variable} ${pixel.variable}`}>
+    <html lang="en" className={anek.variable} data-scroll-behavior="smooth">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-        <Providers>{children}</Providers>
+        {children}
+        <Retouche config={retouche} />
       </body>
     </html>
   );

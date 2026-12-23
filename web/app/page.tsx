@@ -1,29 +1,31 @@
-import { About } from "@/components/site/About";
-import { Activity } from "@/components/site/Activity";
-import { Hero } from "@/components/site/Hero";
-import { LeftRail, RightRail } from "@/components/site/Rails";
-import { Contact, Experience, Footer, Projects, Skills } from "@/components/site/Sections";
+import { Contact, Experience, Footer, List, Skills, Websites } from "@/components/Sections";
+import { Table } from "@/components/table/Table";
+import { links } from "@/lib/content";
 
 export default function Page() {
   return (
     <>
-      <a href="#main" className="fixed -top-12 left-3 z-50 rounded-lg bg-foreground px-3 py-2 text-background focus:top-3">
-        Skip to content
-      </a>
-      <div className="min-[1100px]:grid min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,900px)_minmax(0,1fr)]">
-        <LeftRail />
-        <main id="main" className="column-edges relative mx-auto max-w-225 min-w-0 bg-panel max-[680px]:before:hidden max-[680px]:after:hidden">
-          <Hero />
-          <About />
-          <Activity />
-          <Experience />
-          <Skills />
-          <Projects />
-          <Contact />
-          <Footer />
-        </main>
-        <RightRail />
-      </div>
+      <a href="#experience" className="skip">Skip the table</a>
+      <nav aria-label="Sections" className="top">
+        <a href="#experience" className="link">Experience</a>
+        <a href="#websites" className="link">Websites</a>
+        <a href="#skills" className="link">Skills</a>
+        <a href="#contact" className="link">Contact</a>
+      </nav>
+      <main id="main">
+        <Table>
+          <h1 className="text-name">Chakravarthi Chintapatla</h1>
+          <p className="mt-4 text-lead">I’m co-founder and CTO of Borrro. Before that I built Treato from 0 to 1: the apps, the backend and the AI inside them.</p>
+          <p className="mt-3 text-lead">Everything on this table is something I made. Pick one up.</p>
+          <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1">{links.map((l) => <a key={l.label} href={l.href} className="link">{l.label}</a>)}</p>
+        </Table>
+        <List />
+        <Experience />
+        <Websites />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
     </>
   );
 }
